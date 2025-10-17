@@ -1,0 +1,247 @@
+/* AutoProtec+ — Rojo Futurista Pro */
+/* Paleta: rojo intenso + negro carbón, acentos metálicos */
+
+:root{
+  --bg:#06060a;
+  --panel:#0b0b0f;
+  --red:#FF2030;        /* primario */
+  --red-deep:#E63946;
+  --accent:#ff7b85;
+  --muted:#dfeef8;
+  --glass: rgba(255,255,255,0.03);
+  --card: rgba(255,255,255,0.02);
+  --radius:14px;
+  --transition: 0.28s cubic-bezier(.22,.9,.28,1);
+  --max-width:1150px;
+}
+
+/* reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--muted);
+  background:
+    radial-gradient(800px 300px at 10% 10%, rgba(255,32,48,0.02), transparent),
+    linear-gradient(180deg, #020203 0%, var(--bg) 60%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* canvas bg */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:999;background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.18));backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.03)}
+.header-inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font-family:'Orbitron';font-weight:700;color:var(--red);display:flex;align-items:center;gap:.6rem}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--red-deep);box-shadow:0 0 18px rgba(230,57,70,0.6)}
+
+nav{display:flex;align-items:center;gap:18px}
+nav a, .dropdown-btn{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:.35rem .55rem;border-radius:8px;transition:var(--transition);background:transparent;border:none;cursor:pointer}
+nav a:hover, .dropdown-btn:hover{color:#fff;text-shadow:0 6px 20px rgba(255,32,48,0.06)}
+.cta{background:linear-gradient(90deg,var(--red),var(--red-deep));color:#fff;padding:.45rem .95rem;border-radius:10px;border:none;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(230,57,70,0.06)}
+.cta.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* dropdown */
+.dropdown{position:relative}
+.dropdown-content{position:absolute;top:42px;right:0;min-width:220px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;padding:8px;border:1px solid rgba(255,255,255,0.04);display:none;flex-direction:column;gap:6px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+.dropdown-content a{padding:.6rem .8rem;border-radius:8px;color:var(--muted);font-weight:600}
+.dropdown:hover .dropdown-content{display:flex}
+
+/* mobile toggle */
+.menu-toggle{display:none;width:36px;height:30px;align-items:center;justify-content:center;cursor:pointer}
+.menu-toggle span{display:block;height:3px;width:24px;background:var(--red);border-radius:3px;margin:4px 0;transition:var(--transition)}
+
+/* main */
+main{position:relative;z-index:10;max-width:var(--max-width);margin:120px auto 60px;padding:0 20px}
+
+/* pages */
+.page{display:none;animation:fadeIn .45s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{text-align:center;padding:56px 12px}
+.hero h1{font-family:'Orbitron';font-size:2.6rem;color:var(--red-deep);text-shadow:0 8px 36px rgba(230,57,70,0.06)}
+.hero p{max-width:960px;margin:18px auto;color:rgba(255,255,255,0.85);line-height:1.6}
+.accent{color:var(--red-deep);font-weight:700}
+
+/* grid & cards */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
+.card{background:var(--card);border:1px solid var(--glass);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6);transition:transform var(--transition),box-shadow var(--transition)}
+.card h3{font-family:'Orbitron';color:#fff;margin-bottom:8px}
+.card p{color:rgba(255,255,255,0.85);line-height:1.45}
+.card:hover{transform:translateY(-7px);box-shadow:0 22px 60px rgba(230,57,70,0.06)}
+
+/* price */
+.price{font-family:'Orbitron';color:var(--red);font-size:1.2rem;margin-top:10px}
+
+/* table */
+.table-wrap{margin-top:18px}
+.table-wrap table{width:100%;border-collapse:collapse;background:transparent}
+.table-wrap th, .table-wrap td{padding:12px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+.table-wrap th{background:transparent;color:var(--red);font-weight:700}
+
+/* plan selector */
+.plan-selector{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.plan-btn{background:transparent;border:2px solid var(--red);padding:9px 18px;border-radius:10px;color:var(--muted);cursor:pointer;font-family:'Orbitron';transition:all .22s}
+.plan-btn.active, .plan-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* contact */
+.contact-form{max-width:720px;margin:0 auto;display:grid;gap:10px}
+input,select,textarea{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:8px;color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(255,32,48,0.12);box-shadow:0 10px 30px rgba(255,32,48,0.04)}
+.form-actions{display:flex;gap:12px}
+
+/* footer */
+footer{margin-top:40px;padding:18px 10px;border-top:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)}
+.footer-inner{max-width:var(--max-width);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px 20px}
+.credit{font-family:'Orbitron';color:var(--red-deep);opacity:0.95}
+
+/* neon */
+.neon-glow{text-shadow:0 0 8px rgba(255,32,48,0.8),0 0 18px rgba(255,32,48,0.4);animation:neonPulse 2.6s ease-in-out infinite alternate}
+@keyframes neonPulse{from{text-shadow:0 0 6px rgba(255,32,48,0.6)}to{text-shadow:0 0 12px rgba(255,32,48,0.9)}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero h1{font-size:1.9rem}
+  .header-inner{padding:10px 16px}
+  .menu-toggle{display:flex}
+  nav{gap:12px}
+  main{margin-top:100px;padding:0 14px}
+  nav{position:fixed;top:0;right:-100%;height:100vh;width:280px;flex-direction:column;align-items:flex-start;padding:90px 18px;background:linear-gradient(180deg, rgba(0,0,0,0.96), rgba(0,0,0,0.92));transition:right .32s cubic-bezier(.22,.9,.28,1);box-shadow:-10px 0 30px rgba(0,0,0,0.6)}
+  nav.open{right:0}
+  nav a{padding:12px 10px;width:100%}
+  .dropdown-content{position:static;margin-top:8px;padding-left:10px}
+  .footer-inner{flex-direction:column;gap:8px}
+}
+
+
+/* ======= FIX NAVBAR Y POSICIÓN DE SECCIONES ======= */
+
+/* Navbar fijo con efecto glass */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 0, 50, 0.3);
+  box-shadow: 0 2px 10px rgba(255, 0, 50, 0.1);
+}
+
+/* Cuerpo general */
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #0a0a0a 0%, #050505 100%);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Secciones — ya no se montan debajo del navbar */
+section.page {
+  min-height: 100vh;
+  padding: 120px 8% 80px; /* margen superior más grande */
+  box-sizing: border-box;
+  scroll-margin-top: 120px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Sección visible (animación de entrada) */
+section.page.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero centrado */
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  text-align: center;
+  padding: 20px;
+}
+
+/* Estilo para títulos */
+h1, h2, h3 {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 1px;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 0, 50, 0.7);
+}
+
+/* CTA Buttons */
+.cta {
+  background: linear-gradient(90deg, #ff0033, #b3001b);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cta:hover {
+  box-shadow: 0 0 15px #ff0033;
+  transform: scale(1.05);
+}
+
+.cta.secondary {
+  background: transparent;
+  border: 1px solid #ff0033;
+  color: #ff0033;
+}
+
+.cta.secondary:hover {
+  background: #ff0033;
+  color: #fff;
+}
+
+/* Espaciado del footer */
+footer {
+  text-align: center;
+  padding: 40px 10px;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255, 0, 50, 0.3);
+  background: rgba(10, 10, 10, 0.9);
+}
+
+/* Créditos (Juan Salas) */
+footer .credit {
+  display: block;
+  margin-top: 8px;
+  color: #ff0033;
+  font-family: "Orbitron", sans-serif;
+  text-shadow: 0 0 12px rgba(255, 0, 50, 0.7);
+}
+
+/* Animación suave cuando se hace scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ajustes responsivos */
+@media (max-width: 768px) {
+  section.page {
+    padding: 100px 5% 60px;
+  }
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  .cta {
+    padding: 10px 22px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoProtec+ — Rojo Futurista Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="header-inner">
+      <div class="logo"><span class="dot"></span> AutoProtec+</div>
+
+      <div class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></div>
+
+      <nav id="navMenu" aria-label="Menú principal">
+        <a data-section="home">Inicio</a>
+        <a data-section="planes">Planes</a>
+
+        <div class="dropdown">
+          <button class="dropdown-btn" aria-haspopup="true" aria-expanded="false">Servicios ▾</button>
+          <div class="dropdown-content" role="menu" aria-hidden="true">
+            <a data-section="beneficios" role="menuitem">Beneficios</a>
+            <a data-section="tecnologia" role="menuitem">Tecnología</a>
+            <a data-section="comparador" role="menuitem">Comparador</a>
+          </div>
+        </div>
+
+        <a data-section="opiniones">Opiniones</a>
+       
+        <button class="cta" data-section="contacto">Cotiza</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>Protección inteligente. Respuesta inmediata.</h1>
+        <p>AutoProtec+ combina <strong class="accent">IA predictiva</strong>, red de talleres aliados y atención humana 24/7 para que tu vehículo esté siempre protegido. Planes claros, contrato digital y respuesta prioritaria en siniestros.</p>
+        <div class="actions">
+          <button class="cta" data-section="planes">Ver Planes</button>
+          <button class="cta secondary" data-section="beneficios">Servicios</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES (render via data.js) -->
+    <section id="planes" class="page">
+      <h2>Nuestros Planes</h2>
+      <div id="planesGrid" class="grid"></div>
+      <div id="planesTable" class="table-wrap"></div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios" class="page">
+      <h2>Beneficios Exclusivos</h2>
+      <div id="beneficiosList" class="grid"></div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section id="tecnologia" class="page">
+      <h2>Tecnología e Innovación</h2>
+      <div id="serviciosList" class="grid"></div>
+    </section>
+
+    <!-- COMPARADOR -->
+    <section id="comparador" class="page">
+      <h2>Comparador Interactivo</h2>
+      <div class="plan-selector" id="planSelector"></div>
+      <div id="planInfo" class="card plan-info">Selecciona un plan para ver detalles.</div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section id="opiniones" class="page">
+      <h2>Opiniones de Clientes</h2>
+      <div id="opinionesList" class="grid"></div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="page">
+      <h2>Solicita tu Cotización</h2>
+      <form id="cotizaForm" class="contact-form">
+        <input name="name" placeholder="Nombre completo" required />
+        <input name="email" type="email" placeholder="Correo electrónico" required />
+        <input name="phone" placeholder="Teléfono" required />
+        <select name="veh" required>
+          <option value="">Tipo de vehículo</option>
+          <option value="auto">Auto</option>
+          <option value="moto">Moto</option>
+          <option value="camioneta">Camioneta</option>
+          <option value="camion">Camión / Vehículo pesado</option>
+        </select>
+        <textarea name="msg" rows="4" placeholder="Comentarios (opcional)"></textarea>
+        <div class="form-actions">
+          <button type="submit" class="cta">Enviar</button>
+          <button type="button" class="cta secondary" data-section="home">Volver</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2025 AutoProtec+. Demo interactivo — Rojo Futurista Pro</div>
+      <div class="credit neon-glow">Diseñado por Juan Salas 🚀</div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
